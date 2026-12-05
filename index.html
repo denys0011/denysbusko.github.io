@@ -157,7 +157,7 @@ h2.t{font-size:1.5rem;margin:26px 0 14px}
     <div id="days"></div>
     <div class="axis"><span></span><div><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span></div><span></span></div>
   </div>
-  <div class="btns rv" style="margin-top: 16px; animation-delay: 210ms;"><a class="btn p" id="prop" data-i="prop" href="mailto:denysbuskocowork@gmail.com?subject=%D0%A1%D0%BE%D0%B1%D0%B5%D1%81%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%E2%80%94%20Denys%20Busko">Предложить время собеседования</a><span id="ebar" style="display:contents" hidden=""><button class="btn" id="eb1" data-i="ed" hidden="">Редактировать</button><button class="btn" id="eb2" data-i="sv">Сохранить</button></span></div>
+  <div class="btns rv" style="margin-top: 16px; animation-delay: 210ms;"><a class="btn p" id="prop" data-i="prop" role="button" style="cursor:pointer">Предложить время собеседования</a><span id="ebar" style="display:contents" hidden=""><button class="btn" id="eb1" data-i="ed" hidden="">Редактировать</button><button class="btn" id="eb2" data-i="sv">Сохранить</button></span></div>
   <p class="rv" id="ehint" style="color: var(--muted); font-size: 0.88rem; animation-delay: 280ms;" data-i="eh">Нажимайте на часы, чтобы менять цвет. Нажатие на день меняет весь день.</p>
 </main>
 
@@ -165,13 +165,14 @@ h2.t{font-size:1.5rem;margin:26px 0 14px}
   <h2 class="t rv" data-i="hn">Контакты</h2>
   <p class="rv" style="color:var(--muted);margin:0 0 16px" data-i="cp">Буду рад обсудить работу. Пишите или звоните.</p>
   <a class="crow glass rv" href="tel:+48886422469"><span data-i="ph">Телефон</span><b>+48 886 422 469</b></a>
-  <a class="crow glass rv" href="mailto:denysbuskocowork@gmail.com"><span>Email</span><b>denysbuskocowork@gmail.com</b></a>
+  <a class="crow glass rv" id="mrow" href="mailto:denysbuskocowork@gmail.com"><span>Email</span><b>denysbuskocowork@gmail.com</b></a>
   <a class="crow glass rv" href="https://t.me/denys0011" target="_blank" rel="noopener"><span>Telegram</span><b>@denys0011</b></a>
   <a class="crow glass rv" href="https://www.instagram.com/denys0011" target="_blank" rel="noopener"><span>Instagram</span><b>@denys0011</b></a>
   <a class="crow glass rv" href="https://www.linkedin.com/in/denys-busko-8104b8454" target="_blank" rel="noopener"><span>LinkedIn</span><b>Denys Busko</b></a>
 </main>
 </div>
 
+<div id="mm" hidden style="position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:18px"><div class="glass" style="padding:22px;max-width:380px;width:100%;background:rgba(16,22,38,.88)"><h3 data-i="mt" style="margin:0 0 4px"></h3><p style="color:var(--muted);margin:0 0 14px;overflow-wrap:anywhere">denysbuskocowork@gmail.com</p><div id="ml" style="display:grid;gap:8px"></div><div style="display:grid;gap:8px;margin-top:8px"><button class="btn" id="mc" style="justify-content:center" data-i="mx"></button><button class="btn" id="mz" style="justify-content:center" data-i="cz"></button></div></div></div>
 <div class="dock"><nav class="glass">
 <a href="#home" data-i="n1" class="">Главная</a><a href="#cv" data-i="n2" class="">Резюме</a><a href="#schedule" data-i="n3" class="on">График</a><a href="#contact" data-i="n4">Контакты</a>
 </nav></div>
@@ -209,6 +210,7 @@ lg:["Свободен","Wolny","Free"],lo:["По договорённости","
 prop:["Предложить время собеседования","Zaproponuj termin rozmowy","Propose an interview time"],
 ed:["Редактировать","Edytuj","Edit"],sv:["Сохранить","Zapisz","Save"],eh:["Нажимайте на часы, чтобы менять цвет. Нажатие на день меняет весь день.","Klikaj godziny, aby zmieniać kolor. Klik w dzień zmienia cały dzień.","Click hours to change colour. Click a day to change the whole day."],
 hn:["Контакты","Kontakt","Contact"],cp:["Буду рад обсудить работу. Пишите или звоните.","Chętnie porozmawiam o pracy. Napisz lub zadzwoń.","Happy to talk about work. Write or call."],ph:["Телефон","Telefon","Phone"],
+mt:["Написать письмо","Napisz e-mail","Send an email"],ma:["Почтовое приложение","Aplikacja pocztowa","Mail app"],mx:["Копировать адрес","Kopiuj adres","Copy address"],cd:["Скопировано","Skopiowano","Copied"],cz:["Закрыть","Zamknij","Close"],
 dn:[["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],["Pn","Wt","Śr","Cz","Pt","Sb","Nd"],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]],
 fh:["ч","h","h"],sub:["Собеседование","Rozmowa kwalifikacyjna","Interview"]};
 const PG=["home","cv","schedule","contact"];
@@ -238,7 +240,6 @@ function render(){
   document.documentElement.lang=["ru","pl","en"][L];
   document.querySelectorAll("[data-i]").forEach(e=>{const v=T[e.dataset.i][L];if(/^(e[12]h|u[123])$/.test(e.dataset.i))e.innerHTML=v;else e.textContent=v});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",+b.dataset.l===L));
-  $("#prop").href="mailto:denysbuskocowork@gmail.com?subject="+encodeURIComponent(T.sub[L]+" — Denys Busko");
   days();
   try{localStorage.setItem("cv-lang",L)}catch(e){}
 }
@@ -253,6 +254,23 @@ function go(){
 addEventListener("hashchange",go);
 try{const s=+localStorage.getItem("cv-lang");if(s>=0&&s<3)L=s}catch(e){}
 render();go();
+const MA="denysbuskocowork@gmail.com";
+function openMail(sub){
+  const e=encodeURIComponent(MA),q=encodeURIComponent(sub);
+  const ls=[["Gmail","https://mail.google.com/mail/?view=cm&fs=1&to="+e+"&su="+q],["Outlook","https://outlook.live.com/mail/0/deeplink/compose?to="+e+"&subject="+q],[T.ma[L],"mailto:"+MA+"?subject="+q]];
+  const box=$("#ml");box.textContent="";
+  ls.forEach(([n,h],i)=>{const a=document.createElement("a");a.className="btn";a.style.justifyContent="center";a.href=h;a.textContent=n;if(i<2){a.target="_blank";a.rel="noopener"}box.appendChild(a)});
+  $("#mm").hidden=false;
+}
+$("#prop").onclick=e=>{e.preventDefault();openMail(T.sub[L]+" — Denys Busko")};
+$("#mrow").onclick=e=>{e.preventDefault();openMail("CV — Denys Busko")};
+$("#mz").onclick=()=>{$("#mm").hidden=true};
+$("#mm").onclick=e=>{if(e.target.id==="mm")$("#mm").hidden=true};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#mm").hidden=true});
+$("#mc").onclick=async()=>{
+  try{await navigator.clipboard.writeText(MA)}catch(x){const t=document.createElement("textarea");t.value=MA;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(y){}t.remove()}
+  $("#mc").textContent=T.cd[L];setTimeout(()=>{$("#mc").textContent=T.mx[L]},1500);
+};
 $("#eb1").onclick=()=>{editing=true;$("#eb1").hidden=true;$("#eb2").hidden=false;$("#ehint").hidden=false;days()};
 $("#eb2").onclick=async()=>{
   const c=document.documentElement.cloneNode(true);
